@@ -90,7 +90,7 @@ export const Projects = ({ language }) => {
         title: "Personal Blog",
         description:
           "Your Digital Space to Create, Connect, and Grow Professionally",
-        images: ["/assets/images/p1.png", "/assets/images/p1-1.png"],
+        images: [imgdescription1, imgdescription11],
         details: "Custom blog development with:",
         features: [
           "Clean, minimalist mobile-responsive design",
@@ -107,7 +107,7 @@ export const Projects = ({ language }) => {
         title: "Online Store",
         description:
           "Sell products or services with a self-manageable platform",
-        images: ["/assets/images/p2.png", "/assets/images/p2-2.jpg"],
+        images: [imgdescription2, imgdescription22],
         details: "Complete e-commerce solution:",
         features: [
           "Product catalog with filters and smart search",
@@ -124,7 +124,7 @@ export const Projects = ({ language }) => {
         title: "Financially innovative",
         description:
           "Monitor prices, trends and your investments in the crypto market",
-        images: ["/assets/images/p3.png", "/assets/images/p3-1.png"],
+        images: [imgdescription3, imgdescription33],
         details: "Web application with real-time data:",
         features: [
           "Updated quotes for 1000+ cryptocurrencies",

@@ -43,7 +43,7 @@ const CRITICAL_IMAGES = [
 ];
 
 export function App() {
-  const [language, setLanguage] = useState("es"); // Estado del idioma
+  const [language, setLanguage] = useState("es");
 
   useEffect(() => {
     AOS.init({ duration: 800 });
