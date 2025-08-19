@@ -1,505 +1,263 @@
-import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import imgdescription1 from "../../assets/images/p1.webp";
-import imgdescription2 from "../../assets/images/p2.webp";
-import imgdescription3 from "../../assets/images/p3.webp";
+import React from "react";
+import { motion } from "framer-motion";
+import tienda from "../../assets/images/tienda.png";
+import eladeria from "../../assets/images/eladeria.png";
+import hotel from "../../assets/images/hotel.png";
+import pasteleria from "../../assets/images/pasteleria.png";
+import restaurant from "../../assets/images/restaurant.png";
+import barbery from "../../assets/images/barbery.png";
+import "../../styles/Projects/ReactProjects.css";
 
-import imgdescription11 from "../../assets/images/p1-1.webp";
-import imgdescription22 from "../../assets/images/p2-2.webp";
-import imgdescription33 from "../../assets/images/p3-1.webp";
-
-import img from "../../assets/images/carr1.webp";
-import img1 from "../../assets/images/carr2.webp";
-import img2 from "../../assets/images/carr3.webp";
-import img3 from "../../assets/images/carr4.webp";
-import img4 from "../../assets/images/carr13.webp";
-import img5 from "../../assets/images/carr5.webp";
-import img6 from "../../assets/images/carr6.webp";
-import img7 from "../../assets/images/carr7.webp";
-import img8 from "../../assets/images/carr8.webp";
-import img9 from "../../assets/images/carr9.webp";
-import img10 from "../../assets/images/carr10.webp";
-import img11 from "../../assets/images/carr11.webp";
-import img12 from "../../assets/images/carr12.webp";
-import "../../styles/Projects/Projects.css";
-
-export const Projects = ({ language }) => {
-  const [expandedProject, setExpandedProject] = useState(null);
-
-  const toggleDetails = (projectId) => {
-    setExpandedProject(expandedProject === projectId ? null : projectId);
+export const Projects = ({ language, setLanguage }) => {
+  // Textos traducidos
+  const translations = {
+    es: {
+      title: "Mis Proyectos",
+      subtitle: "Sitios web elegantes, funcionales y adaptados a cada negocio",
+      viewProject: "Ver Proyecto",
+      visitSite: "Visitar Sitio",
+      projects: [
+        {
+          id: 1,
+          title: "Gourmet Bistro",
+          category: "Restaurante",
+          description:
+            "🍷 Vintage & Sabores | Cocina de Autor Un viaje gastronómico donde lo clásico se encuentra con lo innovador. Reservas, menú degustación y experiencias privadas.",
+          tags: ["React", "Responsive", "UI/UX"],
+        },
+        {
+          id: 2,
+          title: "Horizon",
+          category: "Hotel",
+          description:
+            "🏨 Horizonte Hotel & Spa | Landing Page Elegante Sitio web minimalista y sofisticado para el Hotel Horizonte & Spa. Destaca servicios, habitaciones y experiencias de bienestar.",
+          tags: ["JavaScript", "CSS3", "Mobile-first"],
+        },
+        {
+          id: 3,
+          title: "Tienda online",
+          category: "Tienda en Línea",
+          description:
+            "⚡Tienda online de tecnología. Componentes PC y smart devices. Demo funcional con carrito de compras.",
+          tags: ["E-commerce", "React", "Redux"],
+        },
+        {
+          id: 4,
+          title: "Frost & Joy",
+          category: "Heladería",
+          description:
+            "🍦 Frost & Joy | Heladería Artesanal Moderna Sitio web elegante para heladería premium.",
+          tags: ["Landing Page", "Animation", "CSS3"],
+        },
+        {
+          id: 5,
+          title: "barber-studio-x",
+          category: "Barberia",
+          description:
+            "Landing page profesional para barbería, desarrollada con React y Vite. Diseño moderno, responsive y con efectos interactivos para mostrar servicios, galería de trabajos y reserva de citas.",
+          tags: ["Bootstrap", "JavaScript", "Responsive"],
+        },
+        {
+          id: 6,
+          title: "Dulce Tentacion",
+          category: "Pastelería",
+          description:
+            "🍰 Landing page promocional para Dulce Tentación. Diseño responsive con catálogo de productos, galería y formulario de contacto.",
+          tags: ["Bootstrap", "JavaScript", "Responsive"],
+        },
+      ],
+    },
+    en: {
+      title: "My Projects",
+      subtitle: "Elegant, functional websites tailored to each business",
+      viewProject: "View Project",
+      visitSite: "Visit Site",
+      projects: [
+        {
+          id: 1,
+          title: "Gourmet Bistro",
+          category: "Restaurant",
+          description:
+            "🍷 Vintage & Flavors | Author's Cuisine A gastronomic journey where classic meets innovation. Reservations, tasting menus and private experiences.",
+          tags: ["React", "Responsive", "UI/UX"],
+        },
+        {
+          id: 2,
+          title: "Horizon",
+          category: "Hotel",
+          description:
+            "🏨 Horizon Hotel & Spa | Elegant Landing Page Minimalist and sophisticated website for Horizon Hotel & Spa. Highlights services, rooms and wellness experiences.",
+          tags: ["JavaScript", "CSS3", "Mobile-first"],
+        },
+        {
+          id: 3,
+          title: "Online Store",
+          category: "Online Store",
+          description:
+            "⚡Technology online store. PC components and smart devices. Functional demo with shopping cart.",
+          tags: ["E-commerce", "React", "Redux"],
+        },
+        {
+          id: 4,
+          title: "Frost & Joy",
+          category: "Ice Cream Shop",
+          description:
+            "🍦 Frost & Joy | Modern Artisanal Ice Cream Shop Elegant website for premium ice cream shop.",
+          tags: ["Landing Page", "Animation", "CSS3"],
+        },
+        {
+          id: 5,
+          title: "barber-studio-x",
+          category: "Barbershop",
+          description:
+            "Professional landing page for barbershop, developed with React and Vite. Modern design, responsive and with interactive effects to showcase services, work gallery and appointment booking.",
+          tags: ["Bootstrap", "JavaScript", "Responsive"],
+        },
+        {
+          id: 6,
+          title: "Sweet Temptation",
+          category: "Pastry Shop",
+          description:
+            "🍰 Promotional landing page for Sweet Temptation. Responsive design with product catalog, gallery and contact form.",
+          tags: ["Bootstrap", "JavaScript", "Responsive"],
+        },
+      ],
+    },
   };
 
-  const projects = {
-    es: [
-      {
-        id: 1,
-        title: "Blog Personal",
-        description:
-          "Tu espacio digital para crear, conectar y crecer profesionalmente",
-        images: [imgdescription1, imgdescription11],
-        details: "Desarrollo de blogs a medida con:",
-        features: [
-          "Diseño limpio y minimalista adaptable a móviles",
-          "Editor sencillo (como Word) para publicar sin complicaciones",
-          "Organización por categorías y etiquetas intuitivas",
-          "Integración básica con redes sociales",
-          "Optimización para motores de búsqueda (SEO)",
-        ],
-        offer:
-          "Creo blogs rápidos y funcionales para quienes necesitan empezar con un sitio profesional, sin costos ocultos ni mantenimiento complejo.",
-      },
-      {
-        id: 2,
-        title: "Tienda Online",
-        description:
-          "Vende productos o servicios con una plataforma autogestionable",
-        images: [imgdescription2, imgdescription22],
-        details: "Solución completa para comercio electrónico:",
-        features: [
-          "Catálogo de productos con filtros y búsqueda inteligente",
-          "Carrito de compras que guarda los items incluso al cerrar la sesión",
-          "Pagos en línea seguros (Stripe, PayPal, Mercado Pago)",
-          "Panel de control para añadir productos, ver pedidos y gestionar clientes",
-          "Sistema de promociones y descuentos personalizables",
-        ],
-        offer:
-          "Desarrollo tiendas online listas para vender, con capacitación incluida para que administres todo tú mismo.",
-      },
-      {
-        id: 3,
-        title: "Innovador financiero",
-        description:
-          "Monitoriza precios, tendencias y tus inversiones en el mercado crypto",
-        images: [imgdescription3, imgdescription33],
-        details: "Aplicación web con datos en tiempo real:",
-        features: [
-          "Cotizaciones actualizadas de +1000 criptomonedas",
-          "Gráficos interactivos (1h, 24h, 1 semana, etc.)",
-          "Alertas personalizables por email o notificaciones",
-          "Simulador de portafolio para seguir tus activos",
-          "Noticias y eventos relevantes del mercado",
-        ],
-        offer:
-          "Creo dashboards crypto a medida para inversores o entusiastas, con conexión a APIs confiables y diseño intuitivo.",
-      },
-    ],
-    en: [
-      {
-        id: 1,
-        title: "Personal Blog",
-        description:
-          "Your Digital Space to Create, Connect, and Grow Professionally",
-        images: [imgdescription1, imgdescription11],
-        details: "Custom blog development with:",
-        features: [
-          "Clean, minimalist mobile-responsive design",
-          "Simple editor (like Word) for easy publishing",
-          "Intuitive organization with categories and tags",
-          "Basic social media integration",
-          "Search engine optimization (SEO)",
-        ],
-        offer:
-          "I create quick, functional blogs for those who need to start with a professional site, with no hidden costs or complex maintenance.",
-      },
-      {
-        id: 2,
-        title: "Online Store",
-        description:
-          "Sell products or services with a self-manageable platform",
-        images: [imgdescription2, imgdescription22],
-        details: "Complete e-commerce solution:",
-        features: [
-          "Product catalog with filters and smart search",
-          "Shopping cart that saves items even after session ends",
-          "Secure online payments (Stripe, PayPal, Mercado Pago)",
-          "Dashboard to add products, view orders and manage customers",
-          "Customizable promotions and discounts system",
-        ],
-        offer:
-          "I develop ready-to-sell online stores with included training so you can manage everything yourself.",
-      },
-      {
-        id: 3,
-        title: "Financially innovative",
-        description:
-          "Monitor prices, trends and your investments in the crypto market",
-        images: [imgdescription3, imgdescription33],
-        details: "Web application with real-time data:",
-        features: [
-          "Updated quotes for 1000+ cryptocurrencies",
-          "Interactive charts (1h, 24h, 1 week, etc.)",
-          "Customizable alerts via email or notifications",
-          "Portfolio simulator to track your assets",
-          "Relevant market news and events",
-        ],
-        offer:
-          "I create custom crypto dashboards for investors or enthusiasts, with reliable API connections and intuitive design.",
-      },
-    ],
-  };
+  // Obtener las traducciones según el idioma actual
+  const t = translations[language] || translations.es;
 
-  const designSamples = [
-    [img, img1, img2, img3, img4],
-    [img5, img6, img7, img8],
-    [img9, img10, img11, img12],
+  // Datos de proyectos con imágenes y enlaces (estos no cambian con el idioma)
+  const projectsData = [
+    {
+      id: 1,
+      image: restaurant,
+      link: "https://alfalink2000.github.io/restaurante-app/",
+    },
+    {
+      id: 2,
+      image: hotel,
+      link: "https://alfalink2000.github.io/hotel-horizonte-spa/",
+    },
+    {
+      id: 3,
+      image: tienda,
+      link: "https://alfalink2000.github.io/chipstore-landing-page/",
+    },
+    {
+      id: 4,
+      image: eladeria,
+      link: "https://alfalink2000.github.io/frost-joy-icecream/",
+    },
+    {
+      id: 5,
+      image: barbery,
+      link: "https://alfalink2000.github.io/barber-studio-x/",
+    },
+    {
+      id: 6,
+      image: pasteleria,
+      link: "https://alfalink2000.github.io/dulce-tentacion-web/",
+    },
   ];
 
-  const texts = {
-    title: language === "es" ? "Mis Proyectos" : "My Projects",
-    designsTitle:
-      language === "es"
-        ? "Variedad de Diseños para tu "
-        : "Variety of Designs for your Project",
-    designsHighlight: language === "es" ? "Proyecto" : "Project",
-    designsDescription:
-      language === "es"
-        ? "Selecciona entre múltiples estilos y diseños modernos para tu sitio web. Cada diseño es completamente personalizable para adaptarse a tu marca y necesidades."
-        : "Choose from multiple modern styles and designs for your website. Each design is fully customizable to fit your brand and needs.",
-    designFeatures:
-      language === "es"
-        ? [
-            "Diseños responsivos que se adaptan a cualquier dispositivo",
-            "Estilos modernos y minimalistas",
-            "Efectos de animación sutiles para mejor experiencia de usuario",
-            "Paletas de colores personalizables",
-            "Tipografías modernas y legibles",
-          ]
-        : [
-            "Responsive designs that adapt to any device",
-            "Modern and minimalist styles",
-            "Subtle animation effects for better user experience",
-            "Customizable color palettes",
-            "Modern and readable typography",
-          ],
-  };
-
-  // Animaciones
-  const cardAnimation = {
-    hidden: { opacity: 0, y: 50 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6 },
-    },
-    hover: {
-      y: -5,
-      boxShadow: "0 10px 25px rgba(0,0,0,0.1)",
-    },
-  };
-
-  const imageAnimation = {
-    hidden: { opacity: 0, scale: 0.9 },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      transition: { duration: 0.8 },
-    },
-  };
-
-  // Componente de Carrusel Automático
-  const AutoCarousel = ({ images, direction = "right", speed = 10 }) => {
-    const extendedImages =
-      direction === "right"
-        ? [...images, ...images, images[0]]
-        : [images[images.length - 1], ...images, ...images];
-
-    return (
-      <div className="auto-carousel-container">
-        <motion.div
-          className="auto-carousel-track"
-          animate={{
-            x:
-              direction === "right"
-                ? ["0%", `-${100 * (images.length / extendedImages.length)}%`]
-                : [
-                    `${100 * (1 / extendedImages.length)}%`,
-                    `-${(100 * (images.length - 1)) / extendedImages.length}%`,
-                  ],
-          }}
-          transition={{
-            ease: "linear",
-            duration: speed,
-            repeat: Infinity,
-            repeatType: "loop",
-          }}
-        >
-          {extendedImages.map((img, index) => (
-            <motion.div
-              key={`${index}-${img}`}
-              className="auto-carousel-slide"
-              style={{
-                backgroundImage: `url(${img})`,
-                transform: `rotateZ(${
-                  direction === "right" ? "2deg" : "-2deg"
-                })`,
-              }}
-            />
-          ))}
-        </motion.div>
-      </div>
-    );
-  };
+  // Combinar datos estáticos con traducciones
+  const projects = t.projects.map((project, index) => ({
+    ...project,
+    image: projectsData[index].image,
+    link: projectsData[index].link,
+  }));
 
   return (
-    <section id="proyectos" className="projects">
-      {/* Esferas en movimiento con animación */}
-      <motion.div
-        className="moving-sphere"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1 }}
-      />
-      <motion.div
-        className="moving-sphere"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 0.3 }}
-      />
-      <motion.div
-        className="moving-sphere"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 0.6 }}
-      />
-
-      <motion.div
-        className="projects-container"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.8 }}
-      >
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
+    <section className="projects-section" id="proyectos">
+      <div className="decorative-element"></div>
+      <div className="projects-container">
+        <motion.div
+          className="section-header"
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
+          transition={{ duration: 0.8 }}
         >
-          {texts.title}
-        </motion.h2>
-
-        <div className="contenedor">
-          <motion.div
-            className="projects-grid"
+          <motion.h2
+            className="section-title"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
-            viewport={{ once: true, margin: "-50px" }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+          >
+            {t.title}
+          </motion.h2>
+          <motion.p
+            className="section-subtitle"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.4 }}
           >
-            {projects[language].map((project) => (
-              <motion.div
-                key={project.id}
-                className="project-card"
-                style={{
-                  height: expandedProject === project.id ? "auto" : "400px",
-                  overflow: "hidden",
-                }}
-                variants={cardAnimation}
-                initial="hidden"
-                whileInView="visible"
-                whileHover="hover"
-                viewport={{ once: true }}
-                transition={{
-                  duration: 0.6,
-                  delay: project.id * 0.15,
-                }}
-              >
-                <motion.div
-                  className="project-images"
-                  variants={imageAnimation}
+            {t.subtitle}
+          </motion.p>
+        </motion.div>
+
+        <div className="projects-grid">
+          {projects.map((project, index) => (
+            <motion.div
+              className="project-card"
+              key={project.id}
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+            >
+              <div className="project-image-container">
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="project-image"
+                  loading="lazy"
+                />
+                <div className="project-overlay">
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="view-button"
+                  >
+                    {t.viewProject}
+                  </a>
+                </div>
+              </div>
+
+              <div className="project-content">
+                <span className="project-category">{project.category}</span>
+                <h3 className="project-title">{project.title}</h3>
+                <p className="project-description">{project.description}</p>
+
+                <div className="project-tags">
+                  {project.tags.map((tag, i) => (
+                    <span key={i} className="tag">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="project-link"
                 >
-                  <motion.img
-                    src={project.images[0]}
-                    alt={`Screenshot 1 of ${project.title}`}
-                    className="main-image"
-                    whileHover={{ scale: 1.02 }}
-                    transition={{ duration: 0.3 }}
-                  />
-                  <motion.img
-                    src={project.images[1]}
-                    alt={`Screenshot 2 of ${project.title}`}
-                    className="secondary-image"
-                    whileHover={{ scale: 1.02 }}
-                    transition={{ duration: 0.3 }}
-                  />
-                </motion.div>
-
-                <motion.div
-                  className="project-content"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.6 }}
-                >
-                  <motion.h3
-                    whileHover={{ color: "#61dafb" }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    {project.title}
-                  </motion.h3>
-                  <motion.p
-                    className="short-description"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 0.5 }}
-                  >
-                    {project.description}
-                  </motion.p>
-
-                  <AnimatePresence>
-                    {expandedProject === project.id && (
-                      <motion.div
-                        className="full-details"
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.4 }}
-                      >
-                        <motion.p
-                          initial={{ opacity: 0 }}
-                          animate={{ opacity: 1 }}
-                          transition={{ duration: 0.3, delay: 0.2 }}
-                        >
-                          {project.details}
-                        </motion.p>
-                        <motion.ul
-                          className="features-list"
-                          initial={{ opacity: 0 }}
-                          animate={{ opacity: 1 }}
-                          transition={{ duration: 0.3, delay: 0.3 }}
-                        >
-                          {project.features.map((feature, index) => (
-                            <motion.li
-                              key={index}
-                              initial={{ opacity: 0, x: -10 }}
-                              animate={{ opacity: 1, x: 0 }}
-                              transition={{
-                                duration: 0.3,
-                                delay: 0.4 + index * 0.05,
-                              }}
-                            >
-                              {feature}
-                            </motion.li>
-                          ))}
-                        </motion.ul>
-                        <motion.p
-                          className="offer-text"
-                          initial={{ opacity: 0 }}
-                          animate={{ opacity: 1 }}
-                          transition={{ duration: 0.3, delay: 0.6 }}
-                        >
-                          {project.offer}
-                        </motion.p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-
-                  <motion.button
-                    onClick={() => toggleDetails(project.id)}
-                    whileHover={{
-                      backgroundColor: "#244fdb",
-                      color: "white",
-                    }}
-                    whileTap={{ scale: 0.95 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    {expandedProject === project.id
-                      ? language === "es"
-                        ? "Ver menos"
-                        : "Show less"
-                      : language === "es"
-                      ? "Ver detalles"
-                      : "View details"}
-                  </motion.button>
-                </motion.div>
-              </motion.div>
-            ))}
-          </motion.div>
+                  {t.visitSite}
+                  <svg className="link-icon" viewBox="0 0 24 24">
+                    <path d="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z" />
+                  </svg>
+                </a>
+              </div>
+            </motion.div>
+          ))}
         </div>
-      </motion.div>
-
-      {/* Nueva sección de diseños con carruseles automáticos */}
-      <motion.div
-        className="designs-section"
-        initial={{ opacity: 0, y: 50 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8 }}
-      >
-        <div className="designs-container">
-          <div className="designs-description">
-            <motion.h2
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="designs-title"
-            >
-              {texts.designsTitle} <br />{" "}
-              <span className="text-blue">{texts.designsHighlight}</span>
-            </motion.h2>
-            <motion.p
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-            >
-              {texts.designsDescription}
-            </motion.p>
-            <motion.ul
-              className="design-features"
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.6 }}
-            >
-              {texts.designFeatures.map((feature, index) => (
-                <motion.li
-                  key={index}
-                  initial={{ x: -20, opacity: 0 }}
-                  whileInView={{ x: 0, opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: 0.7 + index * 0.1 }}
-                >
-                  {feature}
-                </motion.li>
-              ))}
-            </motion.ul>
-          </div>
-
-          {/* Contenedor de carruseles con nuevo diseño */}
-          <div className="auto-carousels-wrapper">
-            <div className="auto-carousels-frame">
-              {/* Carrusel superior - derecha */}
-              <div className="auto-carousel-wrapper top-carousel">
-                <AutoCarousel
-                  images={designSamples[0]}
-                  direction="right"
-                  speed={15}
-                />
-              </div>
-
-              {/* Carrusel central - izquierda */}
-              <div className="auto-carousel-wrapper middle-carousel">
-                <AutoCarousel
-                  images={designSamples[1]}
-                  direction="left"
-                  speed={20}
-                />
-              </div>
-
-              {/* Carrusel inferior - derecha */}
-              <div className="auto-carousel-wrapper bottom-carousel">
-                <AutoCarousel
-                  images={designSamples[2]}
-                  direction="right"
-                  speed={18}
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </motion.div>
+      </div>
     </section>
   );
 };

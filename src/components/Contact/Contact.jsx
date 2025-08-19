@@ -5,6 +5,11 @@ import {
   FaMapMarkerAlt,
   FaPhone,
   FaEnvelope,
+  FaLinkedin,
+  FaGithub,
+  FaWhatsapp,
+  FaTelegram,
+  FaFacebook,
 } from "react-icons/fa";
 import emailjs from "@emailjs/browser";
 import Swal from "sweetalert2";
@@ -76,14 +81,45 @@ export const Contact = ({ language }) => {
       email: "alfalink2000@gmail.com",
       phoneNumber: "+53 5288 0034",
     },
+    socialTitle: language === "es" ? "Sígueme en" : "Follow me on",
   };
+
+  const socialLinks = [
+    {
+      icon: <FaWhatsapp />,
+      url: "https://wa.me/52880034",
+      color: "#25D366",
+      name: "WhatsApp",
+    },
+    {
+      icon: <FaTelegram />,
+      url: "https://t.me/alfalink2000",
+      color: "#0088CC",
+      name: "Telegram",
+    },
+    {
+      icon: <FaFacebook />,
+      url: "https://www.facebook.com/share/16AEYuDD6n/",
+      color: "#1877F2",
+      name: "Facebook",
+    },
+    {
+      icon: <FaGithub />,
+      url: "https://github.com/alfalink2000",
+      color: "#181717",
+      name: "GitHub",
+    },
+    {
+      icon: <FaLinkedin />,
+      url: "https://www.linkedin.com/in/leonel-machin-remis-7104b3286/",
+      color: "#0A66C2",
+      name: "LinkedIn",
+    },
+  ];
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   const validateForm = () => {
@@ -107,10 +143,10 @@ export const Contact = ({ language }) => {
       title: texts.success.title,
       text: texts.success.text,
       icon: "success",
-      background: "#ffffff",
-      color: "#333333",
+      background: "#1a202c",
+      color: "#ffffff",
       showConfirmButton: true,
-      confirmButtonColor: "#4f46e5",
+      confirmButtonColor: "#4cc9f0",
       confirmButtonText: texts.success.button,
       timer: 3000,
       timerProgressBar: true,
@@ -119,7 +155,6 @@ export const Contact = ({ language }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     if (!validateForm()) return;
 
     setIsSubmitting(true);
@@ -129,7 +164,7 @@ export const Contact = ({ language }) => {
       const templateID = "template_ubo2xim";
       const userID = "W66pdX8ZR2wekMIgC";
 
-      const response = await emailjs.send(
+      await emailjs.send(
         serviceID,
         templateID,
         {
@@ -140,44 +175,18 @@ export const Contact = ({ language }) => {
         userID
       );
 
-      if (response.status === 200) {
-        showSuccessAlert();
-        setFormData({ from_name: "", from_email: "", message: "" });
-      }
+      showSuccessAlert();
+      setFormData({ from_name: "", from_email: "", message: "" });
     } catch (error) {
       console.error("Error sending email:", error);
-
-      try {
-        const formDataToSend = new URLSearchParams();
-        formDataToSend.append("service_id", "service_8o3gsx1");
-        formDataToSend.append("template_id", "template_ubo2xim");
-        formDataToSend.append("user_id", "W66pdX8ZR2wekMIgC");
-        formDataToSend.append("from_name", formData.from_name);
-        formDataToSend.append("from_email", formData.from_email);
-        formDataToSend.append("message", formData.message);
-
-        const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
-          method: "POST",
-          body: formDataToSend,
-          headers: {
-            "Content-Type": "application/x-www-form-urlencoded",
-          },
-        });
-
-        if (res.ok) {
-          showSuccessAlert();
-          setFormData({ from_name: "", from_email: "", message: "" });
-        } else {
-          throw new Error("Fallback failed");
-        }
-      } catch (fallbackError) {
-        MySwal.fire({
-          title: texts.error.title,
-          text: texts.error.text,
-          icon: "error",
-          confirmButtonColor: "#4f46e5",
-        });
-      }
+      MySwal.fire({
+        title: texts.error.title,
+        text: texts.error.text,
+        icon: "error",
+        background: "#1a202c",
+        color: "#ffffff",
+        confirmButtonColor: "#4cc9f0",
+      });
     } finally {
       setIsSubmitting(false);
     }
@@ -185,65 +194,120 @@ export const Contact = ({ language }) => {
 
   return (
     <section id="contacto" className="contact-section">
+      {/* Elementos decorativos de bordes */}
+      <div className="contact-border-top"></div>
+      <div className="contact-border-bottom"></div>
+
+      {/* Patrón de conexión decorativo */}
+      <div className="contact-pattern"></div>
+
       <div className="contact-container">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.8 }}
           viewport={{ once: true }}
           className="contact-header"
         >
-          <h2 className="section-title">{texts.title}</h2>
-          <p className="section-subtitle">{texts.subtitle}</p>
+          <motion.h2
+            className="section-title-contact"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+          >
+            {texts.title}
+          </motion.h2>
+          <motion.p
+            className="section-subtitle-contact"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+          >
+            {texts.subtitle}
+          </motion.p>
         </motion.div>
 
         <div className="contact-content">
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
+            initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
             viewport={{ once: true }}
-            className="contact-info"
+            className="contact-info-card"
           >
-            <div className="info-item">
-              <div className="info-icon">
-                <FaMapMarkerAlt />
+            <h3 className="info-title">
+              {language === "es"
+                ? "Información de Contacto"
+                : "Contact Information"}
+            </h3>
+
+            <div className="info-items">
+              <div className="info-item">
+                <div className="info-icon">
+                  <FaMapMarkerAlt />
+                </div>
+                <div>
+                  <h4>{texts.contactInfo.location}</h4>
+                  <p>{texts.contactInfo.address}</p>
+                </div>
               </div>
-              <div>
-                <h4>{texts.contactInfo.location}</h4>
-                <p>{texts.contactInfo.address}</p>
+
+              <div className="info-item">
+                <div className="info-icon">
+                  <FaEnvelope />
+                </div>
+                <div>
+                  <h4>{texts.formLabels.email}</h4>
+                  <p>{texts.contactInfo.email}</p>
+                </div>
+              </div>
+
+              <div className="info-item">
+                <div className="info-icon">
+                  <FaPhone />
+                </div>
+                <div>
+                  <h4>{texts.contactInfo.phone}</h4>
+                  <p>{texts.contactInfo.phoneNumber}</p>
+                </div>
               </div>
             </div>
 
-            <div className="info-item">
-              <div className="info-icon">
-                <FaEnvelope />
-              </div>
-              <div>
-                <h4>{texts.formLabels.email}</h4>
-                <p>{texts.contactInfo.email}</p>
-              </div>
-            </div>
-
-            <div className="info-item">
-              <div className="info-icon">
-                <FaPhone />
-              </div>
-              <div>
-                <h4>{texts.contactInfo.phone}</h4>
-                <p>{texts.contactInfo.phoneNumber}</p>
+            {/* Sección de redes sociales */}
+            <div className="social-section">
+              <h4 className="social-title">{texts.socialTitle}</h4>
+              <div className="social-links">
+                {socialLinks.map((link, index) => (
+                  <motion.a
+                    key={index}
+                    href={link.url}
+                    className="social-link"
+                    whileHover={{ scale: 1.1, y: -3 }}
+                    whileTap={{ scale: 0.95 }}
+                    style={{ color: link.color }}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={link.name}
+                  >
+                    {link.icon}
+                  </motion.a>
+                ))}
               </div>
             </div>
           </motion.div>
 
           <motion.form
-            initial={{ opacity: 0, x: 20 }}
+            initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
             viewport={{ once: true }}
             onSubmit={handleSubmit}
-            className="contact-form"
+            className="contact-form-card"
           >
+            <h3 className="form-title">
+              {language === "es" ? "Envíame un Mensaje" : "Send Me a Message"}
+            </h3>
+
             <div className="form-group">
               <label htmlFor="from_name">{texts.formLabels.name}</label>
               <input

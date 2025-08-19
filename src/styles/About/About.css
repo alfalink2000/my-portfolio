@@ -1,6 +1,4 @@
 .about-section {
-  /* padding: 5rem 1rem; */
-  /* background-color: #f9f9f9; */
   background: linear-gradient(135deg, #f5f7ff 0%, #f0f4ff 100%);
   position: relative;
   top: 1px;
@@ -10,7 +8,6 @@
 .about-container {
   max-width: 1300px;
   margin: 0 auto;
-  /* background-color: #1a3aa8; */
 }
 
 .scrolled-1 {
@@ -20,8 +17,8 @@
 }
 
 #aboutme {
-  scroll-margin-top: 140px; /* Ajusta este valor según necesites */
-  top: -100px; /* Ajusta según el espacio que necesites */
+  scroll-margin-top: 140px;
+  top: -100px;
   pointer-events: none;
   visibility: hidden;
 }
@@ -29,17 +26,33 @@
 .about-title {
   font-size: 2.5rem;
   text-align: center;
-  margin-bottom: 1rem;
+  margin-bottom: 0.5rem;
   margin-top: 1rem;
   color: #2c3e50;
+  pointer-events: none;
 }
 
+.styled-hr {
+  position: relative;
+  left: 30%;
+  height: 1px;
+  width: 40%;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    #0714cc 20%,
+    #012a70 80%,
+    transparent 100%
+  );
+  border: none;
+  border-radius: 2px;
+  opacity: 0.8;
+}
 .about-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 2rem;
   align-items: start;
-  /* background-color: #1a3aa8; */
   height: 500px;
 }
 
@@ -61,20 +74,24 @@
   line-height: 1.7;
   margin-bottom: 2rem;
   color: #333;
+  pointer-events: none;
 }
 
 .highlight {
   color: #244fdbc9;
   font-weight: 600;
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  font-style: oblique;
+  pointer-events: none;
 }
 
 .about-details p {
-  /* font-size: 1.1rem; */
   line-height: 1.8;
-  /* margin-bottom: 1.5rem; */
-  color: #555;
+  color: #444444;
   position: relative;
   padding-left: 2rem;
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  pointer-events: none;
 }
 
 .icon {
@@ -86,8 +103,6 @@
 
 /* Estilos para la imagen */
 
-/* Reemplaza los estilos existentes del contenedor de imagen con estos: */
-
 .about-image-container {
   position: relative;
   height: 80%;
@@ -95,19 +110,21 @@
   justify-content: center;
   align-items: start;
   padding: 1rem;
-  /* background-color: #1a3aa8; */
 }
 
 .image-wrapper {
   position: relative;
   width: 100%;
-  /* max-width: 430px; */
   max-width: 430px;
   height: 90%;
   aspect-ratio: 3/4;
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
 }
 
 .profile-image {
@@ -117,13 +134,16 @@
   object-position: center;
   transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   filter: brightness(0.98) contrast(1.05);
+
+  position: relative;
+  z-index: 1;
+  border-radius: 12px;
 }
 
 .profile-image:hover {
   transform: scale(1.05);
 }
 
-/* Elimina el .image-edge-blur y reemplázalo con estos efectos: */
 .image-wrapper::before {
   content: "";
   position: absolute;
@@ -159,7 +179,6 @@
   border-radius: 12px;
 }
 
-/* Añade un borde sutil */
 .image-wrapper {
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
@@ -197,8 +216,9 @@
 
 /* Estilos para el botón de CV */
 .cv-download-container {
-  text-align: right;
+  text-align: left;
   margin-top: 2rem;
+  margin-left: 1rem;
 }
 
 .cv-download-btn {
@@ -381,25 +401,66 @@
   height: 60%;
 }
 
+.image-stack {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin-top: 2rem;
+}
+
+.stacked-image {
+  position: absolute;
+  border-radius: 12px;
+  box-shadow: 0 10px 10px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s ease;
+  object-fit: cover;
+  width: 48%;
+  height: 48%;
+  max-width: 300px;
+}
+
+/* Imagen 1 - Superior izquierda */
 .image-1 {
-  top: 0;
-  left: 0;
+  top: 10%;
+  left: 7%;
+  z-index: 5;
+  transform: rotate(-5deg);
+}
+
+/* Imagen 2 - Centro derecha */
+.image-2 {
+  top: 30%;
+  right: 0;
+  z-index: 4;
+  transform: rotate(5deg);
+}
+
+/* Imagen 3 - Centro izquierda */
+.image-3 {
+  top: 55%;
+  left: 10%;
   z-index: 3;
   transform: rotate(-3deg);
 }
 
-.image-2 {
-  top: 15%;
-  right: 0;
+/* Imagen 4 - Inferior derecha (más abajo) */
+.image-4 {
+  top: 78%;
+  right: 5%;
   z-index: 2;
-  transform: rotate(5deg);
+  transform: rotate(3deg);
+  width: 50%;
+  height: 50%;
 }
 
-.image-3 {
-  bottom: 0;
-  left: 15%;
+/* Imagen 5 - Inferior izquierda (más abajo) */
+.image-5 {
+  top: 100%;
+  left: 5%;
   z-index: 1;
   transform: rotate(-2deg);
+  width: 45%;
+  height: 45%;
 }
 
 .stacked-image:hover {
@@ -414,8 +475,10 @@
   }
 
   .stacked-images-container {
-    height: 300px;
+    height: 500px;
     margin-top: 2rem;
+    position: relative;
+    width: 100%;
   }
 
   .timeline {
@@ -779,7 +842,7 @@
   }
 
   /* Posicionamiento en abanico */
-  .image-1 {
+  /* .image-1 {
     transform: rotate(-12deg) translateY(15px) !important;
     z-index: 1;
   }
@@ -788,13 +851,13 @@
     width: 50% !important;
     transform: rotate(0deg) translateY(-5px) !important;
     z-index: 2;
-    border: 4px solid white; /* Borde más grueso para la central */
+    border: 4px solid white;
   }
 
   .image-3 {
     transform: rotate(12deg) translateY(15px) !important;
     z-index: 1;
-  }
+  } */
 }
 
 /* Móviles pequeños (480px) */
@@ -819,10 +882,6 @@
     max-height: 180px;
     margin: 0 -9%;
   }
-
-  .image-2 {
-    width: 52% !important;
-  }
 }
 
 /* Móviles muy pequeños (375px) */
@@ -837,5 +896,10 @@
   .stacked-image {
     max-height: 160px;
     margin: 0 -11%;
+  }
+}
+@media (max-width: 768px) {
+  .about-section {
+    padding-bottom: 0 !important;
   }
 }

@@ -173,16 +173,16 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/alfalink2000/my-portfolio-web.git"
+    "url": "git+https://github.com/alfalink2000/my-portfolio.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/alfalink2000/my-portfolio-web/issues"
+    "url": "https://github.com/alfalink2000/my-portfolio/issues"
   },
-  "homepage": "https://github.com/alfalink2000/web-portfolio.git",
+  "homepage": "https://github.com/alfalink2000/my-portfolio.git",
   "devDependencies": {
     "@vitejs/plugin-react": "^4.7.0"
   }

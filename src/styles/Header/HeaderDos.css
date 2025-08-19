@@ -56,7 +56,9 @@
 .header-logo-text {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #1f2937;
+  color: #1f2937cb;
+  font-family: sans-serif;
+  pointer-events: none;
 }
 
 /* Navegación Desktop */
@@ -64,9 +66,10 @@
   display: none;
   align-items: center;
   gap: 2rem;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
-.header-nav-link {
+/* .header-nav-link {
   color: #374151;
   font-weight: 500;
   transition: color 0.2s;
@@ -80,7 +83,51 @@
 .header-nav-link-active {
   color: #2563eb;
   font-weight: 600;
+} */
+
+/* Estilos para los enlaces de navegación con efecto de subrayado */
+.header-nav-link {
+  color: #374151;
+  font-weight: 500;
+  transition: color 0.2s;
+  text-decoration: none;
+  position: relative;
+  padding: 0.5rem 0;
 }
+
+.header-nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(to right, #3b82f6, #10b981);
+  transition: width 0.3s ease;
+}
+
+.header-nav-link:hover::after {
+  width: 100%;
+}
+
+.header-nav-link:hover {
+  color: #2563eb;
+}
+
+.header-nav-link-active {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+/* .header-nav-link-active::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(to right, #3b82f6, #10b981);
+} */
 
 /* Botones */
 .header-btn-outline {
@@ -330,6 +377,27 @@
   overflow: hidden;
   display: flex;
   align-items: center;
+
+  background-size: cover;
+  background-position: center;
+  transition: background 0.5s ease;
+}
+
+.hero-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to bottom, #f0f4ff, #e6f7ff);
+  z-index: 1;
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+
+.hero-section.loaded::before {
+  opacity: 0;
 }
 
 .hero-overlay {
@@ -497,26 +565,24 @@
 .hero-stats {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.5rem;
+  /* gap: 1.5rem; */
   margin: 2rem 0;
   position: relative;
-  right: 50px;
+  right: 70px;
   top: 20px;
+  pointer-events: none;
 }
 
-.hero-stat-item {
+.hero-skill-item {
   text-align: center;
+  font-size: 1rem;
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  will-change: transform;
 }
 
-.hero-stat-value {
-  font-size: 1.6rem;
-  font-weight: 700;
-  color: #111827;
-}
-
-.hero-stat-label {
+.hero-skill-label {
   font-size: 0.875rem;
-  color: #4b5563;
+  color: #183a69;
 }
 
 /* Imagen de Perfil */
@@ -670,8 +736,8 @@
 }
 
 .hero-scroll-icon {
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2rem;
+  height: 2rem;
   background-color: rgba(0, 0, 0, 0.397);
   backdrop-filter: blur(4px);
   border-radius: 50%;

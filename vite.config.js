@@ -3,7 +3,7 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
-  base: "/web-portfolio/",
+  base: "/my-portfolio/",
   build: {
     assetsInlineLimit: 0, // Desactiva el inlining de assets
     assetsDir: "assets",
